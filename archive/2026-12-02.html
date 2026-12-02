@@ -9,15 +9,15 @@
 :root{--bg:#f7f6f3;--paper:#fff;--ink:#1a1a1a;--ink-2:#5a5a55;--line:#e3e1db;--accent:#b4432e;--ai:#1f5c4d}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75;padding:24px 16px 80px}
-.wrap{max-width:860px;margin:0 auto}
+.wrap{max-width:900px;margin:0 auto}
 header{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px 32px 22px;margin-bottom:20px}
-.kicker{font-family:"PingFang SC",sans-serif;font-size:12px;letter-spacing:4px;color:var(--accent);margin-bottom:6px}
+.kicker{font-size:12px;letter-spacing:4px;color:var(--accent);margin-bottom:6px}
 h1{font-size:32px;font-weight:800;letter-spacing:1px}
-.no{font-weight:700;color:var(--accent);min-width:22px}.meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:"PingFang SC",sans-serif;font-size:13px;color:var(--ink-2)}
+.meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
 .meta .dot{color:var(--accent)}
 .brief,.col,.archive{background:var(--paper);border:1px solid var(--line);border-radius:10px}
 .brief{padding:24px 32px;margin-bottom:20px}
-.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:"PingFang SC",sans-serif}
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sec-title h2{font-size:17px;font-weight:700;letter-spacing:1px}
 .sec-title .bar{width:22px;height:3px;background:var(--accent);border-radius:2px}
 .sec-title .en{font-size:11px;color:var(--ink-2);font-weight:400;margin-left:8px;letter-spacing:2px}
@@ -25,27 +25,32 @@ h1{font-size:32px;font-weight:800;letter-spacing:1px}
 ul.tl{list-style:none}
 ul.tl li{display:flex;gap:12px;padding:7px 0;font-size:14.5px;border-bottom:1px dashed var(--line)}
 ul.tl li:last-child{border-bottom:none}
-.no{font-family:"PingFang SC",sans-serif;font-weight:700;color:var(--accent);min-width:22px}
+.no{font-weight:700;color:var(--accent);min-width:22px;font-variant-numeric:tabular-nums}
 ul.tl a{color:var(--ink);text-decoration:none} ul.tl a:hover{color:var(--accent)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.col{padding:24px 28px}
+.stack{display:flex;flex-direction:column;gap:20px;margin-bottom:20px}
+.col{padding:24px 30px}
 .col.ai .bar{background:var(--ai)}
 .item{padding:16px 0;border-bottom:1px solid var(--line)} .item:last-child{border-bottom:none;padding-bottom:4px}
-.item h3{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:8px}
+.item h3{font-size:16px;font-weight:700;line-height:1.55;margin-bottom:8px}
 .item h3 a{color:var(--ink);text-decoration:none} .item h3 a:hover{color:var(--accent)}
-.fields p{font-size:13.5px;color:#333;margin-bottom:6px}
-.lbl{font-family:"PingFang SC",sans-serif;font-size:12px;color:var(--ink-2);margin-right:6px;white-space:nowrap}
+.fields p{font-size:13.8px;color:#333;margin-bottom:6px}
+.lbl{font-size:12px;color:var(--ink-2);margin-right:6px;white-space:nowrap}
 p.what .lbl{color:var(--accent);font-weight:600} .col.ai p.what .lbl{color:var(--ai)}
 p.why .lbl{color:#7a5c1e;font-weight:600} p.next .lbl{color:#2c4a7c;font-weight:600}
-.src{font-family:"PingFang SC",sans-serif;font-size:12px;color:var(--ink-2)}
+.src{font-size:12px;color:var(--ink-2)}
 .src a{color:#2c4a7c;text-decoration:none}
 .opinion{background:#151412;color:#e8e6e0;border-radius:10px;padding:24px 32px;margin-bottom:20px}
-.opinion .bar{background:#c9a94d} .opinion .en{color:#8f8c85}
-.opinion p{font-size:14px;color:#cfccc4;margin-bottom:10px} .opinion p b{color:#e8e6e0}
-.archive{padding:20px 28px}
-.archive a{font-family:"PingFang SC",sans-serif;font-size:13px;color:#2c4a7c;text-decoration:none;margin-right:18px;line-height:2.1}
-footer{margin-top:26px;text-align:center;font-family:"PingFang SC",sans-serif;font-size:12px;color:#a9a69e}
+.opinion .bar{background:#c9a94d} .opinion h2{color:#fff} .opinion .en{color:#8f8c85}
+.opinion p{font-size:14px;color:#cfccc4;margin-bottom:10px} .opinion p:last-child{margin-bottom:0} .opinion b{color:#fff}
+.archive{padding:20px 28px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px}
+.archive a{color:#2c4a7c;text-decoration:none} .archive a:hover{text-decoration:underline}
+footer{margin-top:26px;text-align:center;font-size:12px;color:#a9a69e}
+@media(max-width:700px){
+  body{padding:14px 10px 60px}
+  header,.brief,.col,.opinion,.archive{padding:18px 18px}
+  h1{font-size:26px}
+  .item h3{font-size:15px}
+}
 </style>
 </head>
 <body><div class="wrap">
@@ -56,141 +61,269 @@ footer{margin-top:26px;text-align:center;font-family:"PingFang SC",sans-serif;fo
 </header>
 <section class="brief">
   <div class="sec-title"><span class="bar"></span><h2>今日速览</h2><span class="count">TOP 8</span></div>
-  <ul class="tl"><li><span class="no">01</span><a href="https://www.cnbeta.com.tw/articles/tech/1588822.htm">沃伦·巴菲特逝世，享年96岁：伯克希尔官方公告，一个价值投资时代落幕</a></li><li><span class="no">02</span><a href="https://aihot.news/items/x2ksebjgu4ea86lagfzjt2rjq">The Information：OpenAI预计今年现金消耗飙至450亿美元，比2月预测高出80%</a></li><li><span class="no">03</span><a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">亚马逊发布1.1T参数开放权重模型Ergo，Artificial Analysis评测38分登顶美国开放权重榜</a></li><li><span class="no">04</span><a href="https://www.qbitai.com/2026/12/514115.html">Anthropic Claude连发4篇后量子密码学论文，385个定理全部通过Lean形式化验证</a></li><li><span class="no">05</span><a href="https://www.tmtpost.com/8224868.html">Anthropic宣布推迟下一代模型预训练至少六周并倡议为前沿AI设速限，OpenAI融资目标与估值双双下调</a></li><li><span class="no">06</span><a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">英伟达GPU租赁价格数周内暴跌30%-40%，出口管制致芯片过剩叠加需求降温</a></li><li><span class="no">07</span><a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">Meta AI可穿戴挂件Muse Charm正式开售，售价299美元、无需手机独立使用</a></li><li><span class="no">08</span><a href="https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/">Neuralink获FDA批准启动美国首个植入式脑机接口关键性(pivotal)试验</a></li></ul>
+  <ul class="tl"><li><span class="no">01</span><a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212282.shtml">美国知名投资人沃伦·巴菲特去世 终年96岁</a></li><li><span class="no">02</span><a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212268.shtml">习近平同朝鲜劳动党总书记、国务委员长金正恩会谈</a></li><li><span class="no">03</span><a href="https://original.ifeng.com/c/8yVd4hD2uyk">黄仁勋抵达国会，将面临7小时拷问</a></li><li><span class="no">04</span><a href="https://www.qbitai.com/2026/12/514115.html">密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证</a></li><li><span class="no">05</span><a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">英伟达，芯片租赁价暴跌40%</a></li><li><span class="no">06</span><a href="https://api.myzaker.com/article/index.php?id=6b0f4f5f32ce409e5d000000">特朗普：美国已无意与伊朗达成协议以结束冲突</a></li><li><span class="no">07</span><a href="https://www.jiemian.com/article/15397496.html">OpenAI据悉预计今年现金消耗将飙升至450亿美元，远高于年初预期</a></li><li><span class="no">08</span><a href="https://www.qbitai.com/2026/12/514193.html">阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片</a></li></ul>
 </section>
-<div class="grid">
+<div class="stack">
   <section class="col">
-    <div class="sec-title"><span class="bar"></span><h2>热点新闻<span class="en">TOP NEWS</span></h2></div>
+    <div class="sec-title"><span class="bar"></span><h2>热点新闻<span class="en">TOP NEWS</span></h2><span class="count">10 条</span></div>
     <div class="item">
-<h3><a href="https://aihot.news/items/x2ksebjgu4ea86lagfzjt2rjq">OpenAI今年现金消耗预计达450亿美元，比2月预测高出80%</a></h3>
+<h3><a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212282.shtml">美国知名投资人沃伦·巴菲特去世 终年96岁</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>The Information报道，OpenAI现预计2026年现金消耗450亿美元，较2月预测的250亿美元高出80%；主要驱动是到2030年约7500亿美元的计算支出计划、Jalapeno定制芯片与一款消费设备。同期OpenAI新一轮融资目标与估值双双下调，2026年营收预测350亿美元。</p>
-<p class="why"><span class="lbl">为什么重要</span>450亿美元现金消耗与融资估值下调同日出现，标志前沿模型公司正式进入资本审慎期：市场评估标准从模型能力转向现金消耗与造血能力，AI基建开支的可持续性首次被放到台面中心。</p>
-<p class="next"><span class="lbl">后续影响</span>关注新一轮融资的实际条款（是否含down round）、算力承诺合同的重谈，以及Anthropic同步推迟预训练后两家烧钱曲线的收敛。</p>
+<p class="what"><span class="lbl">发生了什么</span>伯克希尔·哈撒韦公告，荣誉董事长沃伦·巴菲特去世，享年 96 岁。</p>
+<p class="why"><span class="lbl">为什么重要</span>巴菲特是全球价值投资的符号，他的离世意味着伯克希尔一个时代的结束，也牵动数万亿美元资产的配置预期。</p>
+<p class="next"><span class="lbl">后续影响</span>观察伯克希尔接班安排、现金储备的使用方向，以及市场对“后巴菲特时代”估值折价的反应。</p>
 </div>
-<div class="src">来源：<a href="https://aihot.news/items/x2ksebjgu4ea86lagfzjt2rjq">The Information(经AIHOT转引)（原文链接）</a></div>
+<div class="src">来源：<a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212282.shtml">中新网（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">亚马逊发布1.1T开放权重模型Ergo，登顶美国开放权重榜</a></h3>
+<h3><a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212268.shtml">习近平同朝鲜劳动党总书记、国务委员长金正恩会谈</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>亚马逊发布1.1T参数开放权重模型Ergo，自称迄今最强；Artificial Analysis Intelligence Index v5.0.2评测得38分，超过美国开放权重模型Inkling 2 Small(31分)与Muse Spark Open(25分)，逼近专有模型GPT-6.1 Terra(medium)。</p>
-<p class="why"><span class="lbl">为什么重要</span>美国云厂商首次拿出可与中国开源阵营正面对比的开放权重旗舰，开放权重赛道从中国主导变成中美双极，同时给'美国也需要本土开放模型'的政策叙事提供了实体。</p>
-<p class="next"><span class="lbl">后续影响</span>第三方复测分数、Bedrock外的托管渠道与许可条款；对比中国开放模型在相同评测下的性价比。</p>
+<p class="what"><span class="lbl">发生了什么</span>习近平同朝鲜劳动党总书记、国务委员长金正恩举行会谈。</p>
+<p class="why"><span class="lbl">为什么重要</span>中朝高层互动是东北亚局势的关键变量，直接影响半岛无核化进程与区域安全格局。</p>
+<p class="next"><span class="lbl">后续影响</span>关注会谈成果的落地形式，以及美日韩方面的后续反应。</p>
 </div>
-<div class="src">来源：<a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">Wired(援引Amazon官方发布+Artificial Analysis评测)（原文链接）</a></div>
+<div class="src">来源：<a href="http://www.chinanews.com.cn/tp/hd2011/2026/12-02/1212268.shtml">中新网（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://www.qbitai.com/2026/12/514115.html">Anthropic连发4篇后量子密码学论文，385个定理通过Lean验证</a></h3>
+<h3><a href="https://api.myzaker.com/article/index.php?id=6b0f4f5f32ce409e5d000000">特朗普：美国已无意与伊朗达成协议以结束冲突</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>Anthropic内部模型连发4篇密码学论文，聚焦'后量子密码'方向（并非传闻中的RSA/ECC破解），385个定理全部通过Lean形式化验证；MIT Tech Review同日报道AI对密码学与医学的冲击。</p>
-<p class="why"><span class="lbl">为什么重要</span>AI首次在形式化验证兜底下批量产出密码学定理，'AI发现→机器可证伪确认'的工作流证明在高 stakes 数学领域可用；也延续了上月'AI威胁现有密码体系'讨论的技术脉络。</p>
-<p class="next"><span class="lbl">后续影响</span>关注论文是否被密码学社区接收复现、NIST后量子标准迁移节奏是否因此加速。</p>
+<p class="what"><span class="lbl">发生了什么</span>特朗普表示美国已无意与伊朗达成协议以结束冲突；伊朗方面称若再开战将瞄准美方经济目标。</p>
+<p class="why"><span class="lbl">为什么重要</span>美伊从谈判转向对抗的措辞升级，直接威胁霍尔木兹海峡航运与全球油价。</p>
+<p class="next"><span class="lbl">后续影响</span>观察制裁与军事部署的实际动作，以及油价与航运保险成本的短期波动。</p>
 </div>
-<div class="src">来源：<a href="https://www.qbitai.com/2026/12/514115.html">量子位/爱范儿(援引Anthropic官方)（原文链接）</a></div>
+<div class="src">来源：<a href="https://api.myzaker.com/article/index.php?id=6b0f4f5f32ce409e5d000000">ZAKER（原文）</a></div>
 </div><div class="item">
-<h3><a href="http://www.geekpark.net/news/374752">硅谷互信瓦解：Anthropic自设'训练后14天不发布'规则并倡议前沿AI限速</a></h3>
+<h3><a href="https://original.ifeng.com/c/8yVWayFqMkk">特朗普单方面修改与北约联合声明，警告对象扩至俄乌双方</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>11月30日Anthropic CEO Dario Amodei发表长文，宣布公司先给自己定试验性规矩：能力明显更强的新模型训练完成后头14天不发布；并联合倡议为前沿AI发展设速度限制，OpenAI亦有呼应。</p>
-<p class="why"><span class="lbl">为什么重要</span>头部实验室在无监管强制的情况下自愿限速，既是安全姿态也是竞争博弈——若全行业跟进，训练-发布节奏将成为新的博弈变量；同期资本审慎（OpenAI烧钱450亿）正在从外部给行业踩刹车。</p>
-<p class="next"><span class="lbl">后续影响</span>观察OpenAI、Google、Meta是否跟进类似发布冷却期，以及各国监管机构是否把'自愿规则'转化为正式框架。</p>
+<p class="what"><span class="lbl">发生了什么</span>特朗普单方面修改与北约的联合声明，警告对象从俄罗斯扩大到俄乌双方。</p>
+<p class="why"><span class="lbl">为什么重要</span>美国对北约承诺的措辞变化，可能重塑欧洲安全架构与俄乌冲突的谈判条件。</p>
+<p class="next"><span class="lbl">后续影响</span>关注欧洲各国的军费与自主防务表态，以及俄乌对声明的回应。</p>
 </div>
-<div class="src">来源：<a href="http://www.geekpark.net/news/374752">极客公园(援引Dario Amodei长文)（原文链接）</a></div>
+<div class="src">来源：<a href="https://original.ifeng.com/c/8yVWayFqMkk">ZAKER（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">英伟达GPU租赁价格数周暴跌30%-40%，出口管制叠加需求降温</a></h3>
+<h3><a href="https://api.myzaker.com/article/index.php?id=6b0f4e9832ce40af5d000000">古特雷斯称不会留任联合国秘书长</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>英伟达GPU租赁价格数周内下跌30%-40%，受出口管制导致芯片过剩与需求降温双重影响；降价挤压云服务商利润，或引发削减芯片订单，市场预计英伟达毛利率与EPS将显著承压。</p>
-<p class="why"><span class="lbl">为什么重要</span>GPU租金是算力供需最灵敏的现货指标：价格暴跌说明'算力荒'正在局部逆转，与黄仁勋国会作证、特朗普考虑入股英伟达的政治叙事形成反差——基本面与政策面首次出现明显背离。</p>
-<p class="next"><span class="lbl">后续影响</span>跟踪云厂商资本开支指引与英伟达订单簿变化；若租金持续下行，AI基建投资的'永续紧缺'假设需重估。</p>
+<p class="what"><span class="lbl">发生了什么</span>联合国秘书长古特雷斯表示不会留任。</p>
+<p class="why"><span class="lbl">为什么重要</span>联合国最高职位换届，将影响气候、人道援助与多边冲突调解的议程走向。</p>
+<p class="next"><span class="lbl">后续影响</span>关注候选人遴选进程与大国在安理会的博弈。</p>
 </div>
-<div class="src">来源：<a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">ZAKER/华尔街见闻系（原文链接）</a></div>
+<div class="src">来源：<a href="https://api.myzaker.com/article/index.php?id=6b0f4e9832ce40af5d000000">ZAKER（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://www.cnbeta.com.tw/articles/tech/1588822.htm">沃伦·巴菲特逝世，享年96岁</a></h3>
+<h3><a href="http://mp.weixin.qq.com/s?__biz=Mzg5MzEyNzEwNQ==&mid=2247882340&idx=1&sn=99227b6c1441a06a8502481bd688903a&chksm=c18153f0efd1d9605ed736abf31a3e95a3bae0dac8d4021ac3321ea4ef93e2740da308f619eb&scene=27">美国总人口，今年或迎史上首次下降</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>伯克希尔·哈撒韦12月1日发布公告，荣誉董事长沃伦·巴菲特安详离世，享年96岁；比尔·盖茨发文悼念'我生命中最重要的人之一'。</p>
-<p class="why"><span class="lbl">为什么重要</span>巴菲特几乎贯穿现代资本主义史，其谢幕标志着价值投资时代的象征性终结，市场将关注伯克希尔万亿帝国在Greg Abel时代的资本配置路线。</p>
-<p class="next"><span class="lbl">后续影响</span>伯克希尔现金储备（超3000亿美元）的投向与阿贝尔的首次年度股东信。</p>
+<p class="what"><span class="lbl">发生了什么</span>多方数据指向美国总人口今年可能出现历史上首次下降。</p>
+<p class="why"><span class="lbl">为什么重要</span>人口拐点影响劳动力供给、消费结构与长期增长预期，也会改变移民政策的政治权重。</p>
+<p class="next"><span class="lbl">后续影响</span>关注官方人口统计发布与移民政策调整。</p>
 </div>
-<div class="src">来源：<a href="https://www.cnbeta.com.tw/articles/tech/1588822.htm">伯克希尔·哈撒韦官方公告（原文链接）</a></div>
+<div class="src">来源：<a href="http://mp.weixin.qq.com/s?__biz=Mzg5MzEyNzEwNQ==&mid=2247882340&idx=1&sn=99227b6c1441a06a8502481bd688903a&chksm=c18153f0efd1d9605ed736abf31a3e95a3bae0dac8d4021ac3321ea4ef93e2740da308f619eb&scene=27">ZAKER（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=9987222069498426799&channelId=1119">西班牙官方公报发布皇家法令 首相桑切斯及其内阁成员正式解职</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>西班牙官方公报发布皇家法令，首相桑切斯及其内阁成员正式解职。</p>
+<p class="why"><span class="lbl">为什么重要</span>欧元区第四大经济体的政府更替，影响财政政策与欧盟内部政治平衡。</p>
+<p class="next"><span class="lbl">后续影响</span>关注新政府组阁进程及对欧盟财政规则的态度。</p>
+</div>
+<div class="src">来源：<a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=9987222069498426799&channelId=1119">ZAKER（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://news.ifeng.com/c/8yVg7qVchGw">湖南省卫健部门对“非法开展辅助生殖技术”者处以7336万元罚款</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>湖南卫健部门对非法开展辅助生殖技术的机构处以 7336 万元罚款。</p>
+<p class="why"><span class="lbl">为什么重要</span>辅助生殖是强监管领域，天价罚单释放了打击非法代孕与地下生育服务的信号。</p>
+<p class="next"><span class="lbl">后续影响</span>关注后续是否形成跨省联合整治，以及合规机构的准入变化。</p>
+</div>
+<div class="src">来源：<a href="https://news.ifeng.com/c/8yVg7qVchGw">ZAKER（原文）</a></div>
+</div><div class="item">
+<h3><a href="http://www.nbd.com.cn/rss/zaker/articles/4665066.html">广电总局部署微短剧专项治理 切实解决低俗化等问题</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>广电总局部署微短剧专项治理，重点解决低俗化等问题。</p>
+<p class="why"><span class="lbl">为什么重要</span>微短剧是当前增长最快的增量内容形态，监管收紧将改变平台分账与内容供给结构。</p>
+<p class="next"><span class="lbl">后续影响</span>关注平台自查与备案要求落地，以及头部制作方的合规成本。</p>
+</div>
+<div class="src">来源：<a href="http://www.nbd.com.cn/rss/zaker/articles/4665066.html">ZAKER（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers">Congress passed a giant infrastructure bill</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>美国国会通过了一项大规模基础设施法案。</p>
+<p class="why"><span class="lbl">为什么重要</span>基建投资直接拉动建材、电力与数据中心配套需求，也是观察美国财政扩张力度的窗口。</p>
+<p class="next"><span class="lbl">后续影响</span>关注资金分配细则，以及电网、数据中心相关产业的订单变化。</p>
+</div>
+<div class="src">来源：<a href="https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers">The Verge（原文）</a></div>
 </div>
   </section>
   <section class="col">
-    <div class="sec-title"><span class="bar"></span><h2>科技行业<span class="en">TECH</span></h2></div>
+    <div class="sec-title"><span class="bar"></span><h2>科技行业<span class="en">TECH</span></h2><span class="count">10 条</span></div>
     <div class="item">
-<h3><a href="https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/">Neuralink获FDA批准启动美国首个植入式脑机接口关键性试验</a></h3>
+<h3><a href="https://original.ifeng.com/c/8yVd4hD2uyk">黄仁勋抵达国会，将面临7小时拷问</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>Neuralink获FDA批准，启动美国首个植入式脑机接口(BCI)pivotal关键性试验，向商业化注册路径迈出关键一步，扩大其在脑机接口竞赛中的领先。</p>
-<p class="why"><span class="lbl">为什么重要</span>pivotal试验是医疗器械注册的前置门槛，获批意味着BCI从科研探索进入正式临床证据收集阶段，商业化时间表首次可估。</p>
-<p class="next"><span class="lbl">后续影响</span>入组患者规模与终点指标设定；竞争对手(如Synchron)的监管进度对比。</p>
+<p class="what"><span class="lbl">发生了什么</span>英伟达 CEO 黄仁勋抵达国会作证，面临约 7 小时质询。</p>
+<p class="why"><span class="lbl">为什么重要</span>这是英伟达出口管制与关联交易争议的核心节点，可能影响对华芯片销售与公司治理。</p>
+<p class="next"><span class="lbl">后续影响</span>关注质询焦点（出口合规、Megaspeed 转运）及国会后续立法动作。</p>
 </div>
-<div class="src">来源：<a href="https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/">Wired（原文链接）</a></div>
+<div class="src">来源：<a href="https://original.ifeng.com/c/8yVd4hD2uyk">ZAKER（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">Meta AI挂件Muse Charm开售：299美元、无手机独立使用</a></h3>
+<h3><a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">英伟达，芯片租赁价暴跌40%</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>Meta的拓麻歌子风格AI可穿戴Muse Charm正式开放订购，12月3日发售，售价299美元，配OLED触摸屏显示可自定义的Muse AI助手形象，暂仅美国市场。</p>
-<p class="why"><span class="lbl">为什么重要</span>大厂AI硬件从'眼镜'形态下探到百美元级挂件，测试的是'无手机AI伴侣'这一新品类的大众付费意愿——直接对位OpenAI与苹果合作的硬件路线。</p>
-<p class="next"><span class="lbl">后续影响</span>首发销量与留存数据；AI硬件赛道在299美元价位的正面竞争。</p>
+<p class="what"><span class="lbl">发生了什么</span>市场数据显示英伟达芯片租赁价格下跌约 40%。</p>
+<p class="why"><span class="lbl">为什么重要</span>租赁价是算力供需最灵敏的指标，暴跌意味着短期供给宽松或需求节奏放缓，直接影响算力成本曲线。</p>
+<p class="next"><span class="lbl">后续影响</span>跟踪云厂商报价与 GPU 现货价格，判断是季节性还是结构性变化。</p>
 </div>
-<div class="src">来源：<a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">TechCrunch/Meta官方（原文链接）</a></div>
+<div class="src">来源：<a href="https://mp.weixin.qq.com/s/30ZSkvBT84Q_lW52VvhPPA">ZAKER（原文）</a></div>
 </div><div class="item">
-<h3><a href="http://www.geekpark.net/news/374758">英伟达联手SpaceX开发太空计算平台Kyber Galaxy，2027年发射</a></h3>
+<h3><a href="https://www.jiemian.com/article/15397496.html">OpenAI据悉预计今年现金消耗将飙升至450亿美元，远高于年初预期</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>英伟达与SpaceX宣布合作，基于Vera Rubin NVL72系统开发太空计算基础设施Kyber Galaxy，计划2027年发射；同期SpaceX得州Starmind地面数据中心拟用4.3GW Bloom燃料电池供电，排污许可申请卡在监管红线。</p>
-<p class="why"><span class="lbl">为什么重要</span>轨道数据中心从概念进入有明确发射时间表的工程项目，算力的物理边界（供电、散热、土地）正推动计算基础设施向太空与能源侧扩张。</p>
-<p class="next"><span class="lbl">后续影响</span>2027年发射前的在轨验证任务与监管审批进展；燃料电池排污许可是否获批。</p>
+<p class="what"><span class="lbl">发生了什么</span>据报 OpenAI 今年现金消耗预计升至 450 亿美元，比年初预期高约 80%。</p>
+<p class="why"><span class="lbl">为什么重要</span>头部模型公司的烧钱速度决定融资节奏与行业定价权，也解释了推理价格战的可持续性问题。</p>
+<p class="next"><span class="lbl">后续影响</span>关注其新一轮融资进展与商业化收入披露。</p>
 </div>
-<div class="src">来源：<a href="http://www.geekpark.net/news/374758">英伟达GTC华盛顿大会/极客公园（原文链接）</a></div>
+<div class="src">来源：<a href="https://www.jiemian.com/article/15397496.html">界面新闻（原文）</a></div>
 </div><div class="item">
-<h3><a href="https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report">Google将把Search改造为'个人知识代理'，并允许不丢搜索历史地退出AI训练</a></h3>
+<h3><a href="https://www.36kr.com/newsflashes/4094362499105285">AMD与Waymo达成多年期战略合作</a></h3>
 <div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>报道称Google计划把Search'根本性转变'为了解用户兴趣、可代为执行动作的'personal knowledge agent'；同时上线新设置，允许用户在不关闭搜索历史的前提下阻止AI模型训练其活动数据。</p>
-<p class="why"><span class="lbl">为什么重要</span>搜索从'索引-点击'转向'代理-执行'是Google核心商业模式十年来最大的重构动议；训练数据退出选项则是对AI数据合规压力的直接回应。</p>
-<p class="next"><span class="lbl">后续影响</span>personal knowledge agent的具体发布形态与广告位重设计；退出设置的全球推送范围。</p>
+<p class="what"><span class="lbl">发生了什么</span>AMD 与 Waymo 达成多年期战略合作。</p>
+<p class="why"><span class="lbl">为什么重要</span>自动驾驶算力供应从英伟达单极向多供应商分散，对芯片格局与成本结构都有影响。</p>
+<p class="next"><span class="lbl">后续影响</span>关注合作是否涉及定制芯片，以及特斯拉 FSD 的算力路线对比。</p>
 </div>
-<div class="src">来源：<a href="https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report">The Verge(援引内部文件报道)（原文链接）</a></div>
+<div class="src">来源：<a href="https://www.36kr.com/newsflashes/4094362499105285">36氪快讯（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.36kr.com/newsflashes/4094359459168770">三星电子考虑在设备体验部门裁员近1万人</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>三星电子考虑在其设备体验部门裁员近 1 万人。</p>
+<p class="why"><span class="lbl">为什么重要</span>存储涨价周期中仍裁员，反映消费电子业务利润承压，也影响其 AI 终端投入节奏。</p>
+<p class="next"><span class="lbl">后续影响</span>关注最终裁员规模与半导体部门的资源再分配。</p>
+</div>
+<div class="src">来源：<a href="https://www.36kr.com/newsflashes/4094359459168770">36氪快讯（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.ithome.com/1/035/415.htm">英特尔正式确认第四代酷睿 Ultra 处理器 "Nova Lake" 即将推出</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>英特尔确认第四代酷睿 Ultra（Nova Lake）即将推出。</p>
+<p class="why"><span class="lbl">为什么重要</span>PC 端 AI 算力（NPU）竞争进入新代际，直接影响本地大模型与 AI PC 的落地节奏。</p>
+<p class="next"><span class="lbl">后续影响</span>关注制程良率、上市时间与 OEM 机型规划。</p>
+</div>
+<div class="src">来源：<a href="https://www.ithome.com/1/035/415.htm">IT之家（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/">SpaceX is planning to launch $19 billion of chips into space every year</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>SpaceX 计划每年向太空发射价值约 190 亿美元的芯片。</p>
+<p class="why"><span class="lbl">为什么重要</span>太空数据中心从概念走向采购计划，若成行将改变算力的地理与能源约束。</p>
+<p class="next"><span class="lbl">后续影响</span>关注星舰运力与在轨散热的工程进度，以及监管对该计划的审批。</p>
+</div>
+<div class="src">来源：<a href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/">TechCrunch（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.huxiu.com/article/4910080.html">独家｜内存被AI公司大扫货，车企押上五年订单，产能排到2028</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>AI 公司大举扫货内存，车企以五年长约锁定产能，排产已到 2028 年。</p>
+<p class="why"><span class="lbl">为什么重要</span>存储从周期品变成战略资源，涨价压力将传导至手机、汽车与服务器成本。</p>
+<p class="next"><span class="lbl">后续影响</span>关注 DRAM/HBM 合约价与下游厂商的涨价转嫁能力。</p>
+</div>
+<div class="src">来源：<a href="https://www.huxiu.com/article/4910080.html">虎嗅（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.ithome.com/1/035/412.htm">我国 AI 核心产业规模超 1.2 万亿元，企业数量超 6600 家</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>官方披露我国 AI 核心产业规模超 1.2 万亿元，企业数量超 6600 家。</p>
+<p class="why"><span class="lbl">为什么重要</span>这是产业规模的权威口径，用于判断国内 AI 从投入期到产出期的位置。</p>
+<p class="next"><span class="lbl">后续影响</span>关注细分结构（算力/模型/应用）的占比变化与后续统计发布。</p>
+</div>
+<div class="src">来源：<a href="https://www.ithome.com/1/035/412.htm">IT之家（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://mp.weixin.qq.com/s/PI52gOyQQYjmYLUSSigt5A">499 元起，苹果突然发布这几款新品，又稳了啊</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>苹果突然发布多款新品，起售价 499 元。</p>
+<p class="why"><span class="lbl">为什么重要</span>入门价位的新品补位，反映苹果在增长压力下对价格带的防守策略。</p>
+<p class="next"><span class="lbl">后续影响</span>关注首销数据与对安卓中端机的挤压。</p>
+</div>
+<div class="src">来源：<a href="https://mp.weixin.qq.com/s/PI52gOyQQYjmYLUSSigt5A">ZAKER（原文）</a></div>
+</div>
+  </section>
+  <section class="col ai">
+    <div class="sec-title"><span class="bar"></span><h2>AI 行业动态<span class="en">AI &amp; AGENTS</span></h2><span class="count">10 条</span></div>
+    <div class="item">
+<h3><a href="https://www.qbitai.com/2026/12/514331.html">黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>英伟达在 GTC 上更新旗舰开源模型，重点强化 Coding 与 Agent 能力。</p>
+<p class="why"><span class="lbl">为什么重要</span>算力厂商亲自下场做开源模型，意味着生态卡位从硬件延伸到模型层。</p>
+<p class="next"><span class="lbl">后续影响</span>关注模型评测成绩与开发者采用率，以及对开源社区格局的冲击。</p>
+</div>
+<div class="src">来源：<a href="https://www.qbitai.com/2026/12/514331.html">量子位（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.qbitai.com/2026/12/514193.html">阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>阶跃星辰发布旗舰模型 Step 5，称在 1T 以下参数量级中位列全球第一，视频/宣传片生成成本极低。</p>
+<p class="why"><span class="lbl">为什么重要</span>国产模型在性价比维度持续突破，直接影响内容生产成本与企业选型。</p>
+<p class="next"><span class="lbl">后续影响</span>等第三方评测验证，观察 API 定价与商用落地案例。</p>
+</div>
+<div class="src">来源：<a href="https://www.qbitai.com/2026/12/514193.html">量子位（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.qbitai.com/2026/12/514133.html">把GPT-6.2级视觉能力塞进0.5B模型！百度开源新作卷疯了</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>百度开源新作，称在 0.5B 小模型上达到接近 GPT-6.2 级别的视觉能力。</p>
+<p class="why"><span class="lbl">为什么重要</span>小模型视觉能力提升意味着端侧多模态可行，隐私与延迟优势明显。</p>
+<p class="next"><span class="lbl">后续影响</span>关注模型许可、端侧部署实测与手机厂商的接入意愿。</p>
+</div>
+<div class="src">来源：<a href="https://www.qbitai.com/2026/12/514133.html">量子位（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.qbitai.com/2026/12/514115.html">密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>Anthropic 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 形式化验证。</p>
+<p class="why"><span class="lbl">为什么重要</span>AI 产出可形式化验证的数学成果，是“AI 做科研”从演示走向可信产出的标志性事件。</p>
+<p class="next"><span class="lbl">后续影响</span>关注学界对论文的独立复核与后续在密码学实践中的影响。</p>
+</div>
+<div class="src">来源：<a href="https://www.qbitai.com/2026/12/514115.html">量子位（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>亚马逊称其开放权重模型 Ergo 是迄今最强，Artificial Analysis 评测给出 38 分、居美国开放权重模型首位。</p>
+<p class="why"><span class="lbl">为什么重要</span>云厂商用开放权重模型绑定客户，会加剧开源模型军备竞赛并压低推理价格。</p>
+<p class="next"><span class="lbl">后续影响</span>关注 Hugging Face 下载量与下游微调生态。</p>
+</div>
+<div class="src">来源：<a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">Wired（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://aihot.news/items/sjeh2vj0mhhup2ktj4echfxxp">OpenAI 2000 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>OpenAI 的 2000 亿美元融资推进受阻，上季度亏损约 135 亿美元。</p>
+<p class="why"><span class="lbl">为什么重要</span>融资节奏决定其算力采购与模型迭代速度，也影响整条 AI 供应链的预期。</p>
+<p class="next"><span class="lbl">后续影响</span>关注融资条款、估值变化与是否引入战略投资人。</p>
+</div>
+<div class="src">来源：<a href="https://aihot.news/items/sjeh2vj0mhhup2ktj4echfxxp">AIHOT（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.cnbeta.com.tw/articles/tech/1588820.htm">Anthropic推出Apple Watch版Claude应用 语音交互延伸至手腕</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>Anthropic 推出 Apple Watch 版 Claude 应用，语音交互延伸到手腕。</p>
+<p class="why"><span class="lbl">为什么重要</span>AI 助手争夺可穿戴入口，语音交互的使用频次与场景数据是关键壁垒。</p>
+<p class="next"><span class="lbl">后续影响</span>关注用户留存与是否开放第三方开发者接入。</p>
+</div>
+<div class="src">来源：<a href="https://www.cnbeta.com.tw/articles/tech/1588820.htm">cnBeta（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history">Google will allow you to opt out of AI training without losing your search history</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>谷歌允许用户在不失去搜索个性化的情况下选择退出 AI 训练。</p>
+<p class="why"><span class="lbl">为什么重要</span>在监管压力下，数据授权从“默认同意”转向“可选择”，影响训练数据供给与合规成本。</p>
+<p class="next"><span class="lbl">后续影响</span>关注欧盟、美国监管机构对该政策的评价与其他厂商是否跟进。</p>
+</div>
+<div class="src">来源：<a href="https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history">The Verge（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/">Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>曾估值超 10 亿美元的 Character.AI 破产，拟以约 1000 万美元出售 2100 万美国账户数据。</p>
+<p class="why"><span class="lbl">为什么重要</span>AI 陪伴赛道的商业化困境与用户数据资产化争议同时暴露。</p>
+<p class="next"><span class="lbl">后续影响</span>关注破产程序中用户隐私保护的处理方式与监管介入。</p>
+</div>
+<div class="src">来源：<a href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/">TechCrunch（原文）</a></div>
+</div><div class="item">
+<h3><a href="https://www.ithome.com/1/035/410.htm">扎克伯格宣布 Meta AI 硬件 Muse Charm 本周发售，消息称售价 299 美元</a></h3>
+<div class="fields">
+<p class="what"><span class="lbl">发生了什么</span>扎克伯格宣布 Meta AI 硬件 Muse Charm 本周发售，售价约 299 美元，无需手机即可独立使用。</p>
+<p class="why"><span class="lbl">为什么重要</span>AI 硬件从配件走向独立设备，是 Meta 争夺随身 AI 入口的关键下注。</p>
+<p class="next"><span class="lbl">后续影响</span>关注首周销量、续航与独立联网体验的真实反馈。</p>
+</div>
+<div class="src">来源：<a href="https://www.ithome.com/1/035/410.htm">IT之家（原文）</a></div>
 </div>
   </section>
 </div>
-<section class="col ai" style="margin-bottom:20px">
-  <div class="sec-title"><span class="bar"></span><h2>AI 行业动态<span class="en">AI &amp; AGENTS</span></h2></div>
-  <div class="item">
-<h3><a href="https://www.ithome.com/1/035/412.htm">我国AI核心产业规模超1.2万亿元，企业超6600家</a></h3>
-<div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>'人工智能+'产业生态大会披露：'人工智能+制造'专项行动实施以来，我国AI核心产业规模超1.2万亿元、企业数量超6600家；工信部将持续攻坚高端芯片与底层算法，前瞻布局类脑智能、世界模型。</p>
-<p class="why"><span class="lbl">为什么重要</span>这是官方口径的产业规模基准数，'类脑智能、世界模型'的前瞻布局措辞是下一阶段政策资源投向的直接信号。</p>
-<p class="next"><span class="lbl">后续影响</span>'人工智能+制造'专项行动的考核指标与地方配套资金落地。</p>
-</div>
-<div class="src">来源：<a href="https://www.ithome.com/1/035/412.htm">央视新闻/'人工智能+'产业生态大会(工信部口径)（原文链接）</a></div>
-</div><div class="item">
-<h3><a href="https://aihot.news/items/ggc5pum8i0io0a3i00ym5ryh5">Google Antigravity下架两款模型并重置额度，Gemini 4 Hydrogen面向付费用户上线</a></h3>
-<div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>Google AI编程平台Antigravity下架Gemini 3.8 Flash与Gemini 4 Argon，重置全体用户额度，把算力集中到Gemini 4 Neon等新一代模型；付费用户可使用Gemini 4 Hydrogen（Artificial Analysis智能指数51分，超过Argon的50）。</p>
-<p class="why"><span class="lbl">为什么重要</span>模型快速上下架+额度重置说明前端编程Agent赛道的算力成本压力真实存在，Google在用'砍旧模型'的方式给新模型腾配额，开发者对模型可用性的预期管理成为新课题。</p>
-<p class="next"><span class="lbl">后续影响</span>Antigravity的额度政策稳定性与Neon/Hydrogen的实际编程基准表现。</p>
-</div>
-<div class="src">来源：<a href="https://aihot.news/items/ggc5pum8i0io0a3i00ym5ryh5">Google官方(经AIHOT转引)（原文链接）</a></div>
-</div><div class="item">
-<h3><a href="https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk">OpenRouter实测：354个付费模型中位价$0.41/$1.93，缓存与推理设置可降本72%</a></h3>
-<div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>OpenRouter测算目录中354个付费文本模型价格：按目录中位价为每百万输入token $0.41、输出$1.93；按真实流量加权后降至$0.09/$0.50，善用缓存与推理设置可降本72%。</p>
-<p class="why"><span class="lbl">为什么重要</span>这是模型定价与真实用量结构最透明的一手数据：加权价远低于中位价说明流量高度集中在少数便宜模型，'价格战+缓存'正在把推理成本曲线压陡。</p>
-<p class="next"><span class="lbl">后续影响</span>把缓存/路由降本手法纳入自家Agent成本模型；观察头部模型份额与价格弹性。</p>
-</div>
-<div class="src">来源：<a href="https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk">OpenRouter官方数据(经AIHOT转引)（原文链接）</a></div>
-</div><div class="item">
-<h3><a href="https://www.tmtpost.com/8224734.html">DeepSeek开源生产级昇腾推理代码；智元机器人新一轮融资估值破600亿</a></h3>
-<div class="fields">
-<p class="what"><span class="lbl">发生了什么</span>DeepSeek开源生产级昇腾(Ascend)推理代码，把模型栈正式接到国产算力上；具身智能公司智元完成新一轮融资，估值突破600亿元。</p>
-<p class="why"><span class="lbl">为什么重要</span>DeepSeek开源昇腾推理是国内'模型-国产芯片'软硬闭环的标志性一步，直接对冲英伟达出口管制变量；智元高估值则与'具身智能挤泡沫、30家倒闭'的行业叙事并存，资金向头部集中。</p>
-<p class="next"><span class="lbl">后续影响</span>昇腾推理性能与CUDA生态的实际差距；具身智能融资向头部集中的速度。</p>
-</div>
-<div class="src">来源：<a href="https://www.tmtpost.com/8224734.html">钛媒体晨报（原文链接）</a></div>
-</div>
-</section>
 <section class="opinion">
   <div class="sec-title"><span class="bar"></span><h2>编辑点评<span class="en">COMMENTARY</span></h2></div>
-  <p>今天的头条结构是"刹车与见顶同框"：OpenAI现金消耗450亿+融资估值下调、GPU租金暴跌40%、Anthropic自设14天发布冷却期——资本、算力现货、安全叙事三条线同时给行业踩刹车；而同日亚马逊发布1.1T开放权重Ergo、Claude用Lean验证385个密码学定理、Neuralink进入pivotal试验，说明能力前沿并未减速，只是从'烧钱竞赛'切换到'可验证产出'的度量方式。对研究员的提示：GPU租赁价格是比财报更灵敏的算力供需现货指标，值得纳入每周跟踪清单；'14天冷却期'若被同行跟进，将改写新模型发布的事件驱动研究节奏。</p>
+  <p>今天的主线是<b>“AI 的资金与算力价格正在重新定价”</b>：英伟达芯片租赁价跌 40%、OpenAI 现金消耗冲到 450 亿且融资受阻、亚马逊用开放权重模型抢生态——三件事指向同一个事实，即算力供给在变松而资本变得更挑剔。叠加上黄仁勋国会作证与出口管制争议，2027 年的算力叙事大概率从“抢卡”转向“比成本”。</p><p>对行业研究员的提示：一是<b>可信 AI 产出</b>出现标杆（Claude 密码学论文 385 个定理通过 Lean 验证），科研类 Agent 的评估标准会向“可形式化验证”靠拢；二是<b>小模型多模态</b>（百度 0.5B）与<b>端侧 AI 硬件</b>（Meta Muse Charm）同时推进，应用层的机会正从云端下沉到设备；三是存储被 AI 扫货到 2028 年，硬件成本上行会压制手机与汽车毛利，值得盯紧下游涨价转嫁。</p>
 </section>
 <section class="archive">
-  <div class="sec-title"><span class="bar"></span><h2>历史日报</h2></div>
-  <a href="archive/2026-12-01.html">2026-12-01 期</a><a href="archive/2026-11-30.html">2026-11-30 期</a><a href="archive/2026-11-29.html">2026-11-29 期</a><a href="archive/2026-11-28.html">2026-11-28 期</a><a href="archive/2026-11-27.html">2026-11-27 期</a><a href="archive/2026-11-26.html">2026-11-26 期</a>
+  <div class="sec-title" style="width:100%"><span class="bar"></span><h2>往期日报</h2></div>
+  <a href="archive/2026-12-01.html">2026-12-01</a><a href="archive/2026-11-30.html">2026-11-30</a><a href="archive/2026-11-29.html">2026-11-29</a><a href="archive/2026-11-28.html">2026-11-28</a><a href="archive/2026-11-27.html">2026-11-27</a><a href="archive/2026-11-26.html">2026-11-26</a><a href="archive.html">全部归档 →</a>
 </section>
-<footer>每日简报 · 由 AI 自动收集整理 · 内容以来源链接为准</footer>
+<footer>每日简报 · 自动采集整理，事实以原文链接为准 · 每日 09:00 更新</footer>
 </div></body></html>
