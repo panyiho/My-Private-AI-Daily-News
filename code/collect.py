@@ -13,7 +13,7 @@ if '--hours' in sys.argv:
     hours = int(sys.argv[sys.argv.index('--hours') + 1])
 
 def run(cmd, cwd=None):
-    r = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd, timeout=240)
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd, timeout=420)
     return r.stdout
 
 items = []
@@ -61,12 +61,37 @@ try:
 except Exception as e:
     print('agg err', str(e)[:80], file=sys.stderr)
 
-# 去重：URL 完全一致 或 标题相似度 > 0.85
-uniq, seen_urls, titles = [], set(), []
+# 跨天去重：前几天已收录推送过的新闻不再进池
+try:
+    with open(f'{WORK}/published_history.json') as f:
+        hist = json.load(f)
+except FileNotFoundError:
+    subprocess.run(['python3', f'{WORK}/build_history.py'])
+    try:
+        with open(f'{WORK}/published_history.json') as f:
+            hist = json.load(f)
+    except FileNotFoundError:
+        hist = []
+
+hist_urls, hist_keys = set(), []
+for h in hist:
+    hist_urls.add(h.get('url'))
+    if h.get('key'):
+        hist_keys.append(h['key'])
+
+def norm_title(t):
+    return re.sub(r'[\s\W_]+', '', t.lower())
+
+# 去重：URL 完全一致 或 标题相似度 > 0.85（含历史已发布）
+uniq, seen_urls, titles = [], set(hist_urls), list(hist_keys)
+skipped_hist = 0
 for it in items:
     if not it['title'] or not it['url']:
         continue
     if it['url'] in seen_urls:
+        continue
+    if difflib.get_close_matches(norm_title(it['title']), hist_keys, n=1, cutoff=0.85):
+        skipped_hist += 1
         continue
     if difflib.get_close_matches(it['title'], titles, n=1, cutoff=0.85):
         continue
@@ -78,5 +103,5 @@ path = f'{WORK}/pool_{today}.json'
 json.dump(uniq, open(path, 'w'), ensure_ascii=False, indent=1)
 from collections import Counter
 c = Counter(i['source'] for i in uniq)
-print(f'POOL {path} total={len(uniq)}')
+print(f'POOL {path} total={len(uniq)} (跨天去重剔除 {skipped_hist} 条历史已发布)')
 print(json.dumps(dict(c), ensure_ascii=False))
