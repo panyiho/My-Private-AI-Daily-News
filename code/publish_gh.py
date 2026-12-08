@@ -101,6 +101,8 @@ a:hover{text-decoration:underline} .top{color:#a9a69e;font-size:12px}</style></h
     # 不做清理: GitHub 永久保留全部日报 (用户要求, 内容体积极小无压力)
     # 同步代码与 skills 到仓库 (有变化才提交)
     subprocess.run(["python3", f"{BASE}/sync_repo.py"])
+    # 发布成功后刷新已发布历史清单，供次日 collect.py 跨天去重
+    subprocess.run(["python3", f"{BASE}/build_history.py"])
     print("DONE" if (ok1 and ok2) else "PARTIAL")
 
 
