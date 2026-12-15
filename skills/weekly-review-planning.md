@@ -1,6 +1,6 @@
 ---
-name: weekly-review-planning
-description: "Weekly reset: commitments, stalled work, next-week plan."
+name: "周复盘计划"
+description: "对一周的进展、卡点和未完成的承诺进行复盘，并排出下周的计划事项。"
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
 license: MIT
@@ -11,71 +11,21 @@ metadata:
     related_skills: [obsidian, notion, airtable, google-workspace, email-inbox-triage]
 ---
 
-# Weekly Review and Planning
+对一周的进展、卡点和未完成的承诺进行复盘，并排出下周的计划事项。
 
-Run a bounded weekly reset across the user's chosen systems. This is a concrete recurring task, not a generic productivity methodology — the `weekly-review` Automation Blueprint schedules it as a cron job.
+# 周复盘与计划
 
-## When to Use
+围绕用户指定的日历、任务、邮件和笔记等信息源，回顾一周进展，找出未完成的承诺和阻塞事项，并结合实际日程制定下周计划。适合个人工作、项目管理和周期性复盘，可配合定时任务重复执行。
 
-- "Run my weekly review."
-- "What did I commit to and what is slipping?"
-- "Plan next week from my calendar, tasks, and notes."
-- "Find stale projects and waiting items."
-- A cron tick fires for a scheduled weekly review.
+## 工作流程
 
-Don't use for: daily briefs (see the `google-workspace` daily-brief reference) or single-inbox triage (`email-inbox-triage`).
+1. 确定时区、复盘周期、计划范围及各信息源，以明确的任务系统作为主要依据。
+2. 回顾本周已发生的会议和承诺，查看未来一至两周的截止时间、行程、准备事项和空闲时间。
+3. 梳理任务收件箱、笔记和标记邮件，识别下一步行动、项目、待他人反馈、计划事项及可归档内容。
+4. 核对进行中的项目，明确目标、下一步、负责人、期限、阻塞及最近进展。检查尚未兑现的承诺与等待事项。
+5. 根据影响、截止时间、依赖和投入成本确定少量下周重点，预留应对变化的时间，明确哪些事项延期。
+6. 输出已完成、逾期或风险事项、等待中的跟进、停滞项目、下周计划和覆盖缺口。经确认后更新外部记录并核实。
 
-## Procedure
+## 关键约束
 
-### 1. Set systems and window
-
-Confirm timezone, review period, planning horizon, authoritative task/project store, calendars, inboxes, and allowed writes. Default to recommendations/drafts, not mutations. Done when source-of-truth conflicts have a declared winner.
-
-### 2. Review calendar evidence
-
-Load `google-workspace` or the relevant calendar connector. Inspect the completed week for meetings and commitments, then the next 1-2 weeks for deadlines, travel, preparation, and capacity. Capture follow-ups implied by past events and conflicts ahead. Done when both retrospective and horizon are covered.
-
-### 3. Clear capture inboxes
-
-Review the task inbox, notes (`obsidian`, `notion`), flagged email (`email-inbox-triage` owns thread-level triage), and other declared capture points. Convert each item to next action, project, waiting, scheduled, someday, reference, archive, or delete proposal. Do not mutate until scope is approved. Done when remaining unprocessed items are counted and stated.
-
-### 4. Reconcile active projects
-
-For each project identify desired outcome, next action, owner, deadline, blocker, last meaningful activity, and source link. Flag projects with no next action, missed dates, duplicate records, or contradictory status. Done when every active project is actionable or explicitly paused.
-
-### 5. Review waiting and commitments
-
-Find promises made by the user and items owed by others. Propose follow-ups with dates and channels. Do not infer that silence means completion. Done when each waiting item has an owner and next review/follow-up date.
-
-### 6. Build a capacity-aware plan
-
-Estimate fixed calendar load and select a small set of weekly outcomes plus near-term next actions. Rank by consequence, deadline, dependency, and effort; do not fill every free hour. Done when the plan fits actual capacity and names deferred work.
-
-### 7. Apply approved updates
-
-Update tasks/projects, create calendar holds, archive processed items, and draft follow-ups only as approved. Read every changed record back from the provider. Done when verified writes match the review summary.
-
-## Output Shape
-
-1. Wins and completed commitments
-2. Overdue or at risk
-3. Waiting/follow-ups
-4. Stalled or ambiguous projects
-5. Next week's outcomes and calendar constraints
-6. Proposed updates awaiting approval
-7. Coverage gaps
-
-## Pitfalls
-
-- Planning from tasks without calendar capacity.
-- Carrying every unfinished item forward as high priority.
-- Marking projects active with no next action.
-- Silently deleting or rescheduling personal commitments.
-- Treating silence from others as completion.
-
-## Verification
-
-- [ ] Both the completed week and the planning horizon were covered, or gaps are stated.
-- [ ] Every stalled/waiting flag traces to a specific record, event, or thread.
-- [ ] No task, event, or note was mutated without approval; approved writes were read back.
-- [ ] The plan names what was deferred, not just what was chosen.
+默认提供建议和草稿。实际复盘质量取决于可读取的信息源和记录完整度，需要明确缺失数据，不能将他人沉默视为任务完成，也不能仅凭任务列表填满日程。
