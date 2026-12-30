@@ -55,7 +55,7 @@ def main():
     print(f"PUSH index={ok1} archive/{date}={ok2}")
     # 生成全量归档页 (按月分组), 首页只列最近 7 期
     mf = Path(f"{BASE}/site/archive_manifest.json")
-    all_dates = sorted(json.loads(mf.read_text())) if mf.exists() else [date]
+    all_dates = sorted(set(json.loads(mf.read_text())) | {date}) if mf.exists() else [date]
     months = {}
     for d in all_dates:
         months.setdefault(d[:7], []).append(d)
